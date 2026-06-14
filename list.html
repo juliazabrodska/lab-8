@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Моя Бібліотека</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; margin: 0; padding: 40px 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        .btn-add { display: block; width: max-content; margin: 0 auto 30px; background-color: #27ae60; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; transition: 0.3s; }
+        .btn-add:hover { background-color: #219150; transform: translateY(-2px); }
+        .book-list { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+        .book-card { border: 1px solid #eaeaea; border-radius: 10px; padding: 20px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: 0.3s; }
+        .book-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-color: #3498db; }
+        .book-card h3 { margin: 0 0 10px 0; color: #2980b9; }
+        .book-card p { margin: 0 0 15px 0; color: #7f8c8d; }
+        .btn-detail { display: inline-block; background: #3498db; color: white; padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 14px; transition: 0.3s; }
+        .btn-detail:hover { background: #2980b9; }
+        .empty-msg { text-align: center; color: #95a5a6; font-size: 18px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Моя Бібліотека</h1>
+        <a href="/new" class="btn-add">+ Додати нову книгу</a>
+        
+        {% if books %}
+            <div class="book-list">
+            {% for book in books %}
+                <div class="book-card">
+                    <h3>{{ book.title }}</h3>
+                    <p>Автор: <strong>{{ book.author }}</strong></p>
+                    <a href="/books/{{ book.id }}" class="btn-detail">Детальніше</a>
+                </div>
+            {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-msg">Список порожній. Додайте першу книгу!</p>
+        {% endif %}
+    </div>
+</body>
+</html>

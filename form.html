@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Нова книга</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; margin: 0; padding: 40px 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #7f8c8d; text-decoration: none; font-weight: bold; }
+        .back-link:hover { color: #34495e; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        form { display: flex; flex-direction: column; }
+        label { margin-bottom: 8px; font-weight: bold; color: #34495e; }
+        input { padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; transition: border-color 0.3s; }
+        input:focus { border-color: #3498db; outline: none; box-shadow: 0 0 5px rgba(52, 152, 219, 0.3); }
+        button { background-color: #3498db; color: white; padding: 14px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/books" class="back-link">← Назад до списку</a>
+        <h1>Додати нову книгу</h1>
+        
+        <form action="/new" method="post">
+            <label>Назва книги:</label>
+            <input type="text" name="title" placeholder="Наприклад: 1984" required>
+            
+            <label>Автор:</label>
+            <input type="text" name="author" placeholder="Джордж Орвелл" required>
+            
+            <label>Рік видання:</label>
+            <input type="number" name="year" placeholder="1949" required>
+            
+            <label>URL зображення обкладинки (посилання):</label>
+            <input type="url" name="image_url" placeholder="https://example.com/image.jpg" required>
+            
+            <button type="submit">Зберегти книгу</button>
+        </form>
+    </div>
+</body>
+</html>
